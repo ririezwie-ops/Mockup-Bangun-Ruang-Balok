@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Balok Dimensi 3</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering gorgeous LaTeX equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* Custom 16:9 Aspect Ratio Container for Mockup */
+        .mockup-container {
+            aspect-ratio: 16 / 9;
+            max-height: 90vh;
+        }
+        /* Scrollbar Styling for elegant UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* 3D Box Perspective Styles */
+        .scene {
+            perspective: 800px;
+        }
+        .box {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+        }
+        .face {
+            position: absolute;
+            border: 2px solid #38bdf8;
+            background: rgba(14, 165, 233, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #e2e8f0;
+            backface-visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 font-sans selection:bg-sky-500 selection:text-white">
+
+    <!-- Outer Frame showing 16:9 ratio -->
+    <div class="w-full max-w-7xl mx-auto bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden flex flex-col mockup-container">
+        
+        <!-- Header Top Bar -->
+        <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="bg-sky-500 text-slate-900 p-2 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wide text-white">GEOMETRI RUANG: BALOK</h1>
+                    <p class="text-xs text-sky-400 font-medium">Matematika SMA Fase F (Kelas XI/XII)</p>
+                </div>
+            </div>
+            
+            <!-- Creator Badge & Badge Info -->
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <span class="block text-xs text-slate-400">Penyusun:</span>
+                    <span class="font-semibold text-sm text-indigo-300">Arry Wijayanty, S.Pd.</span>
+                </div>
+                <div class="h-8 w-[1px] bg-slate-800"></div>
+                <div class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Mockup Interaktif
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body: Split 50-50 Left & Right -->
+        <main class="flex-1 flex overflow-hidden">
+            
+            <!-- LEFT PANEL: Features (Objectives, Materials, Evaluation) -->
+            <section class="w-1/2 border-r border-slate-800 flex flex-col h-full bg-slate-900/40">
+                <!-- Navigation Tabs -->
+                <nav class="flex border-b border-slate-800 bg-slate-900 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="flex-1 py-3 px-4 text-sm font-semibold border-b-2 border-sky-500 text-sky-400 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="flex-1 py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="flex-1 py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-question"></i> Evaluasi (Quiz)
+                    </button>
+                </nav>
+
+                <!-- Tab Content Area (Scrollable) -->
+                <div class="flex-1 overflow-y-auto p-6" id="left-content-area">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-6">
+                        <div class="bg-indigo-950/20 border border-indigo-500/20 p-5 rounded-2xl">
+                            <h3 class="text-indigo-400 font-bold mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap"></i> Kompetensi Dasar & CP (Fase F)
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Di akhir fase F, peserta didik dapat mengonstruksi dan mengurai bangun ruang (balok), menentukan hubungan antar unsur-unsur dalam bangun ruang, serta menyelesaikan masalah kontekstual yang berkaitan dengan jarak dan sudut pada bangun ruang dimensi tiga.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-white font-bold text-sm uppercase tracking-wider">Tujuan Pembelajaran Khusus:</h4>
+                            
+                            <div class="flex gap-3 items-start bg-slate-800/40 p-4 rounded-xl border border-slate-800/80">
+                                <span class="bg-sky-500/10 text-sky-400 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0">1</span>
+                                <p class="text-sm text-slate-300">Mengidentifikasi unsur-unsur bangun ruang balok (titik sudut, rusuk, bidang/sisi, diagonal bidang, diagonal ruang, dan bidang diagonal) secara tepat.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-800/40 p-4 rounded-xl border border-slate-800/80">
+                                <span class="bg-sky-500/10 text-sky-400 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0">2</span>
+                                <p class="text-sm text-slate-300">Menghitung jarak antar unsur dalam ruang (titik ke titik, titik ke garis, dan titik ke bidang) pada bangun ruang balok secara akurat.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-800/40 p-4 rounded-xl border border-slate-800/80">
+                                <span class="bg-sky-500/10 text-sky-400 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0">3</span>
+                                <p class="text-sm text-slate-300">Menganalisis sudut antar garis, garis dengan bidang, serta bidang dengan bidang dalam bangun ruang balok.</p>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-800/40 p-4 rounded-xl border border-slate-800/80">
+                                <span class="bg-sky-500/10 text-sky-400 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0">4</span>
+                                <p class="text-sm text-slate-300">Memecahkan masalah kontekstual nyata yang berkaitan dengan dimensi tiga pada balok melalui visualisasi 3D.</p>
+                            </div>
+                        </div>
+
+                        <!-- Instruction Box for Interactive 3D -->
+                        <div class="border border-dashed border-slate-700 p-4 rounded-xl text-center text-xs text-slate-400">
+                            <i class="fa-solid fa-hand-pointer text-sky-400 mb-1 block text-lg"></i>
+                            Gunakan panel kanan untuk memutar visualisasi balok 3D, menyesuaikan ukurannya secara dinamis, atau beralih ke simulasi AR Assemblr Edu yang telah kami siapkan untuk Anda.
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="content-materi" class="hidden space-y-6">
+                        <div class="border-l-4 border-sky-500 pl-4">
+                            <h3 class="text-lg font-bold text-white">Konsep Dasar Balok</h3>
+                            <p class="text-xs text-slate-400">Definisi, Unsur-Unsur, dan Rumus Esensial</p>
+                        </div>
+
+                        <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                <strong>Balok</strong> adalah bangun ruang tiga dimensi yang dibatasi oleh tiga pasang persegi panjang yang saling berhadapan, di mana minimal satu pasang di antaranya memiliki ukuran yang berbeda.
+                            </p>
+
+                            <div class="bg-slate-800/50 p-4 rounded-xl space-y-2 border border-slate-700/50 text-xs">
+                                <h4 class="font-bold text-sky-400 text-sm">Unsur-Unsur Balok ABCD.EFGH:</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>Titik Sudut:</strong> Memiliki 8 titik (A, B, C, D, E, F, G, H)</li>
+                                    <li><strong>Rusuk:</strong> Memiliki 12 rusuk (4 panjang, 4 lebar, 4 tinggi)</li>
+                                    <li><strong>Bidang Sisi:</strong> Memiliki 6 sisi berbentuk persegi panjang</li>
+                                    <li><strong>Diagonal Bidang:</strong> Sebanyak 12 buah diagonal (misal: AC, BD, EG, dst.)</li>
+                                    <li><strong>Diagonal Ruang:</strong> Sebanyak 4 buah diagonal yang berpotongan di satu titik (AG, BH, CE, DF)</li>
+                                    <li><strong>Bidang Diagonal:</strong> Sebanyak 6 buah bidang (misal: ACGE, BDHF)</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <h4 class="font-bold text-indigo-400 text-sm">Rumus-Rumus Penting Balok:</h4>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex justify-between border-b border-slate-800 pb-1">
+                                        <span>Volume ($V$)</span>
+                                        <span class="font-mono text-sky-400">$$V = p \times l \times t$$</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-800 pb-1">
+                                        <span>Luas Permukaan ($L$)</span>
+                                        <span class="font-mono text-sky-400">$$L = 2(pl + pt + lt)$$</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-800 pb-1">
+                                        <span>Panjang Diagonal Ruang ($d_r$)</span>
+                                        <span class="font-mono text-sky-400">$$d_r = \sqrt{p^2 + l^2 + t^2}$$</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-950/20 border border-indigo-500/20 p-4 rounded-xl text-xs space-y-2">
+                                <h4 class="font-bold text-indigo-300">Tips Analisis Dimensi Tiga (Fase F):</h4>
+                                <p>Untuk mencari jarak titik ke garis atau bidang pada balok, selalu proyeksikan titik tersebut tegak lurus ke garis/bidang tujuan. Gunakan bantuan <strong>Teorema Pythagoras</strong> atau perbandingan luas segitiga siku-siku.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (QUIZ) -->
+                    <div id="content-evaluasi" class="hidden space-y-6">
+                        <!-- Welcome / Start Quiz Screen -->
+                        <div id="quiz-start-screen" class="text-center py-8 space-y-4">
+                            <div class="w-16 h-16 bg-sky-500/10 text-sky-400 rounded-full flex items-center justify-center mx-auto text-2xl border border-sky-500/20">
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Evaluasi Mandiri Balok</h3>
+                                <p class="text-xs text-slate-400 mt-1">Uji kemampuan pemahaman geometri ruang Anda</p>
+                            </div>
+                            <div class="bg-slate-800/40 p-4 rounded-xl text-left text-xs max-w-sm mx-auto space-y-2 border border-slate-800">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 10 Soal Pilihan Ganda</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 5 Opsi Jawaban Realistis (A, B, C, D, E)</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pembahasan Instan di akhir</div>
+                            </div>
+                            <button onclick="startQuiz()" class="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-sky-500/25 text-sm">
+                                Mulai Kuis Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Quiz Question Screen -->
+                        <div id="quiz-question-screen" class="hidden space-y-4">
+                            <!-- Progress Bar -->
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Soal <strong id="current-question-num" class="text-white">1</strong> dari 10</span>
+                                <span id="quiz-timer" class="text-indigo-400 font-mono"><i class="fa-regular fa-clock"></i> Interaktif</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+
+                            <!-- Question Card -->
+                            <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl min-h-[100px]">
+                                <p id="question-text" class="text-sm text-slate-200 font-medium leading-relaxed">Loading question...</p>
+                            </div>
+
+                            <!-- Options Panel (A-E) -->
+                            <div class="space-y-2.5" id="options-container">
+                                <!-- Generated Dynamically -->
+                            </div>
+
+                            <!-- Navigation buttons inside Quiz -->
+                            <div class="flex justify-between pt-2">
+                                <button id="btn-prev-question" onclick="prevQuestion()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold disabled:opacity-50">
+                                    Sebelumnya
+                                </button>
+                                <button id="btn-next-question" onclick="nextQuestion()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold">
+                                    Berikutnya
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result Screen -->
+                        <div id="quiz-result-screen" class="hidden text-center py-6 space-y-6">
+                            <div class="relative inline-block">
+                                <svg class="w-24 h-24 transform -rotate-90">
+                                    <circle cx="48" cy="48" r="40" stroke="#1e293b" stroke-width="8" fill="transparent" />
+                                    <circle id="score-circle" cx="48" cy="48" r="40" stroke="#10b981" stroke-width="8" fill="transparent" 
+                                            stroke-dasharray="251.2" stroke-dashoffset="0" class="transition-all duration-1000" />
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                    <span id="score-text" class="text-2xl font-black text-white">0</span>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-widest">Skor</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Hasil Evaluasi Anda</h3>
+                                <p id="result-message" class="text-xs text-slate-400 mt-1">Luar biasa! Mari evaluasi jawaban Anda.</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-slate-400 block">Benar</span>
+                                    <span id="correct-count" class="text-lg font-bold text-emerald-400">0</span>
+                                </div>
+                                <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-slate-400 block">Salah</span>
+                                    <span id="wrong-count" class="text-lg font-bold text-rose-400">0</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 justify-center">
+                                <button onclick="restartQuiz()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold">
+                                    Coba Lagi
+                                </button>
+                                <button onclick="showReview()" class="px-4 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg text-xs font-semibold">
+                                    Lihat Pembahasan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Review Solutions Area -->
+                        <div id="quiz-review-screen" class="hidden space-y-4">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                <h4 class="text-sm font-bold text-white">Pembahasan Soal</h4>
+                                <button onclick="backToResult()" class="text-xs text-sky-400 hover:underline">Kembali ke Skor</button>
+                            </div>
+                            <div id="review-list" class="space-y-4 max-h-[350px] overflow-y-auto pr-1">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: 3D Visualization / Assemblr AR Embed Viewport -->
+            <section class="w-1/2 flex flex-col h-full bg-slate-950 relative">
+                
+                <!-- Viewport Header Tabs -->
+                <div class="flex justify-between items-center px-4 py-3 bg-slate-900 border-b border-slate-800 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                        <h3 class="text-xs font-bold text-slate-300 uppercase tracking-widest">Simulator & AR Sandbox</h3>
+                    </div>
+
+                    <!-- Toggle Mode buttons -->
+                    <div class="flex bg-slate-950 p-1 rounded-lg border border-slate-800">
+                        <button onclick="switchViewer('local')" id="btn-view-local" class="px-2.5 py-1 text-[10px] font-bold rounded-md bg-sky-500 text-slate-950 transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-cube"></i> Local 3D
+                        </button>
+                        <button onclick="switchViewer('assemblr')" id="btn-view-assemblr" class="px-2.5 py-1 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1">
+                            <i class="fa-solid fa-mobile-screen-button"></i> Assemblr Edu AR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live View Area -->
+                <div class="flex-1 relative flex items-center justify-center overflow-hidden p-6">
+                    
+                    <!-- View 1: Local Built-in 3D Balok Model -->
+                    <div id="viewer-local" class="w-full h-full flex flex-col justify-between">
+                        
+                        <!-- Top Instructions -->
+                        <div class="text-center text-[10px] text-slate-400 bg-slate-900/50 py-1.5 px-3 rounded-full border border-slate-800/50 self-center">
+                            Gunakan slider di bawah untuk merancang balok Anda sendiri!
+                        </div>
+
+                        <!-- 3D Scene Viewport -->
+                        <div class="flex-1 flex items-center justify-center scene">
+                            <div id="balok-3d" class="box" style="width: 160px; height: 100px; transform: rotateX(-20deg) rotateY(35deg);">
+                                <!-- Sisi-sisi Balok (Akan disesuaikan lewat JS) -->
+                                <div class="face" id="f-front">DEPAN</div>
+                                <div class="face" id="f-back">BELAKANG</div>
+                                <div class="face" id="f-left">KIRI</div>
+                                <div class="face" id="f-right">KANAN</div>
+                                <div class="face" id="f-top">ATAS</div>
+                                <div class="face" id="f-bottom">BAWAH</div>
+                            </div>
+                        </div>
+
+                        <!-- Dimension HUD & Interactive Sliders -->
+                        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl space-y-3 shadow-lg backdrop-blur">
+                            <div class="grid grid-cols-3 gap-2 text-center border-b border-slate-800 pb-2">
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block uppercase">Panjang (p)</span>
+                                    <span id="hud-p" class="text-sm font-bold text-sky-400">8 cm</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block uppercase">Lebar (l)</span>
+                                    <span id="hud-l" class="text-sm font-bold text-indigo-400">5 cm</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block uppercase">Tinggi (t)</span>
+                                    <span id="hud-t" class="text-sm font-bold text-emerald-400">6 cm</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <!-- Panjang Slider -->
+                                <div class="flex items-center gap-3">
+                                    <span class="text-[10px] font-bold text-slate-400 w-16">Panjang (p)</span>
+                                    <input type="range" id="slider-p" min="4" max="15" value="8" class="flex-1 accent-sky-500 h-1 bg-slate-800 rounded-lg cursor-pointer" oninput="updateBalok()">
+                                </div>
+                                <!-- Lebar Slider -->
+                                <div class="flex items-center gap-3">
+                                    <span class="text-[10px] font-bold text-slate-400 w-16">Lebar (l)</span>
+                                    <input type="range" id="slider-l" min="4" max="12" value="5" class="flex-1 accent-indigo-500 h-1 bg-slate-800 rounded-lg cursor-pointer" oninput="updateBalok()">
+                                </div>
+                                <!-- Tinggi Slider -->
+                                <div class="flex items-center gap-3">
+                                    <span class="text-[10px] font-bold text-slate-400 w-16">Tinggi (t)</span>
+                                    <input type="range" id="slider-t" min="4" max="12" value="6" class="flex-1 accent-emerald-500 h-1 bg-slate-800 rounded-lg cursor-pointer" oninput="updateBalok()">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- View 2: Assemblr Edu Iframe Embed Placeholder -->
+                    <div id="viewer-assemblr" class="hidden w-full h-full flex flex-col justify-between">
+                        
+                        <!-- Empty Iframe / Live Embed Area -->
+                        <div class="flex-1 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col items-center justify-center relative group">
+                            
+                            <!-- Iframe Container (Active and preloaded with your link!) -->
+                            <div id="iframe-container" class="absolute inset-0 w-full h-full bg-slate-950">
+                                <iframe id="assemblr-iframe" src="https://viewer.assemblrworld.com/Embed/-xgUwiltewRgS3mAPEFv" class="w-full h-full border-0" allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowFullScreen></iframe>
+                                <!-- Back button inside iframe view -->
+                                <button onclick="resetIframe()" class="absolute bottom-3 right-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 shadow">
+                                    <i class="fa-solid fa-times"></i> Hapus Embed
+                                </button>
+                            </div>
+
+                            <!-- Setup & Preview Placeholders (Hidden because we have a default link) -->
+                            <div id="iframe-setup-placeholder" class="text-center p-6 space-y-4 max-w-md hidden">
+                                <div class="w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center mx-auto text-3xl border border-indigo-500/20">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h4 class="text-sm font-bold text-white">Embed Kode Assemblr Edu Anda</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Sematkan visualisasi 3D atau AR Anda langsung ke mockup media pembelajaran ini untuk presentasi interaktif di kelas.
+                                    </p>
+                                </div>
+
+                                <!-- Input Box for Iframe / URL -->
+                                <div class="space-y-2">
+                                    <input type="text" id="assemblr-url-input" value="https://viewer.assemblrworld.com/Embed/-xgUwiltewRgS3mAPEFv" placeholder="Paste link Assemblr (Contoh: https://edu.assemblrworld.com/...)" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition-all">
+                                    <button onclick="loadAssemblrIframe()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs transition-all shadow-md shadow-indigo-600/15">
+                                        Tautkan Assemblr Edu
+                                    </button>
+                                </div>
+                                <div class="text-[10px] text-slate-500">
+                                    *Format aman HTTPS direkomendasikan agar simulator berjalan lancar.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assemblr Quick Help Footer -->
+                        <div class="mt-4 p-3 bg-indigo-950/20 border border-indigo-500/15 rounded-lg flex gap-3 items-center">
+                            <i class="fa-solid fa-circle-info text-indigo-400 text-lg"></i>
+                            <p class="text-[10px] text-slate-300 leading-normal">
+                                <strong>Panduan Assemblr:</strong> Proyek Assemblr Anda telah disematkan secara default. Klik <strong>"Hapus Embed"</strong> jika ingin merubah atau memasukkan tautan proyek model baru lainnya.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Bar with navigation metrics -->
+        <footer class="bg-slate-900 border-t border-slate-800 px-6 py-3 flex justify-between items-center text-xs text-slate-500 shrink-0">
+            <div>
+                <span>Aplikasi Pembelajaran Interaktif &copy; 2026</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1"><i class="fa-solid fa-network-wired text-sky-400"></i> Geometri SMA</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-glasses text-indigo-400"></i> AR Supported</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Logic Scripts -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+
+            // Reset tab button states
+            const buttons = ['btn-tujuan', 'btn-materi', 'btn-evaluasi'];
+            buttons.forEach(id => {
+                const btn = document.getElementById(id);
+                btn.classList.remove('border-sky-500', 'text-sky-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+
+            // Show active tab
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-sky-500', 'text-sky-400');
+        }
+
+        // 3D Viewer toggles
+        function switchViewer(mode) {
+            const btnLocal = document.getElementById('btn-view-local');
+            const btnAssemblr = document.getElementById('btn-view-assemblr');
+            const viewLocal = document.getElementById('viewer-local');
+            const viewAssemblr = document.getElementById('viewer-assemblr');
+
+            if (mode === 'local') {
+                btnLocal.className = "px-2.5 py-1 text-[10px] font-bold rounded-md bg-sky-500 text-slate-950 transition-all flex items-center gap-1";
+                btnAssemblr.className = "px-2.5 py-1 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1";
+                viewLocal.classList.remove('hidden');
+                viewAssemblr.classList.add('hidden');
+            } else {
+                btnAssemblr.className = "px-2.5 py-1 text-[10px] font-bold rounded-md bg-indigo-500 text-white transition-all flex items-center gap-1";
+                btnLocal.className = "px-2.5 py-1 text-[10px] font-bold rounded-md text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1";
+                viewLocal.classList.add('hidden');
+                viewAssemblr.classList.remove('hidden');
+            }
+        }
+
+        // Live 3D Balok Model Generator Customization
+        let angleX = -20;
+        let angleY = 35;
+        const box = document.getElementById('balok-3d');
+
+        // Drag to rotate logic
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+
+        document.querySelector('.scene').addEventListener('mousedown', (e) => {
+            isDragging = true;
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        document.querySelector('.scene').addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - previousMousePosition.x;
+            const deltaY = e.clientY - previousMousePosition.y;
+
+            angleY += deltaX * 0.5;
+            angleX -= deltaY * 0.5;
+
+            box.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            previousMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        // Touch event support for 3D rotation
+        document.querySelector('.scene').addEventListener('touchstart', (e) => {
+            isDragging = true;
+            previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        document.querySelector('.scene').addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.touches[0].clientX - previousMousePosition.x;
+            const deltaY = e.touches[0].clientY - previousMousePosition.y;
+
+            angleY += deltaX * 0.5;
+            angleX -= deltaY * 0.5;
+
+            box.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        });
+
+        function updateBalok() {
+            const p = parseInt(document.getElementById('slider-p').value);
+            const l = parseInt(document.getElementById('slider-l').value);
+            const t = parseInt(document.getElementById('slider-t').value);
+
+            // Update UI Labels
+            document.getElementById('hud-p').innerText = p + " cm";
+            document.getElementById('hud-l').innerText = l + " cm";
+            document.getElementById('hud-t').innerText = t + " cm";
+
+            // Map standard values to pixel sizing
+            const scale = 14;
+            const pPx = p * scale;
+            const lPx = l * scale;
+            const tPx = t * scale;
+
+            // Apply size transforms on Box Sides
+            const fFront = document.getElementById('f-front');
+            const fBack = document.getElementById('f-back');
+            const fLeft = document.getElementById('f-left');
+            const fRight = document.getElementById('f-right');
+            const fTop = document.getElementById('f-top');
+            const fBottom = document.getElementById('f-bottom');
+
+            // Set size dimensions
+            fFront.style.width = pPx + "px";
+            fFront.style.height = tPx + "px";
+            fFront.style.transform = `translateZ(${lPx / 2}px)`;
+
+            fBack.style.width = pPx + "px";
+            fBack.style.height = tPx + "px";
+            fBack.style.transform = `rotateY(180deg) translateZ(${lPx / 2}px)`;
+
+            fLeft.style.width = lPx + "px";
+            fLeft.style.height = tPx + "px";
+            fLeft.style.transform = `rotateY(-90deg) translateZ(${pPx / 2}px)`;
+
+            fRight.style.width = lPx + "px";
+            fRight.style.height = tPx + "px";
+            fRight.style.transform = `rotateY(90deg) translateZ(${pPx / 2}px)`;
+
+            fTop.style.width = pPx + "px";
+            fTop.style.height = lPx + "px";
+            fTop.style.transform = `rotateX(90deg) translateZ(${tPx / 2}px)`;
+
+            fBottom.style.width = pPx + "px";
+            fBottom.style.height = lPx + "px";
+            fBottom.style.transform = `rotateX(-90deg) translateZ(${tPx / 2}px)`;
+
+            // Set overall dimensions of the box wrapper for alignment
+            box.style.width = pPx + "px";
+            box.style.height = tPx + "px";
+        }
+
+        // Initialize Balok sizing
+        updateBalok();
+
+        // Iframe Embed Logic
+        function loadAssemblrIframe() {
+            const urlInput = document.getElementById('assemblr-url-input').value.trim();
+            if (urlInput === "") {
+                return;
+            }
+
+            let embedUrl = urlInput;
+            
+            // Set source and display container
+            const iframe = document.getElementById('assemblr-iframe');
+            iframe.src = embedUrl;
+            
+            document.getElementById('iframe-container').classList.remove('hidden');
+            document.getElementById('iframe-setup-placeholder').classList.add('hidden');
+        }
+
+        function resetIframe() {
+            const iframe = document.getElementById('assemblr-iframe');
+            iframe.src = "";
+            document.getElementById('assemblr-url-input').value = "";
+            document.getElementById('iframe-container').classList.add('hidden');
+            document.getElementById('iframe-setup-placeholder').classList.remove('hidden');
+        }
+
+
+        // ================== QUIZ GEOMETRI BALOK (10 SOAL) ==================
+        const quizQuestions = [
+            {
+                q: "Diketahui balok ABCD.EFGH dengan panjang AB = 8 cm, BC = 6 cm, dan CG = 24 cm. Panjang diagonal ruang balok tersebut adalah...",
+                options: ["10 cm", "13 cm", "25 cm", "26 cm", "30 cm"],
+                correct: 3, // Index 3 is 26 cm
+                explanation: "Diagonal Ruang $d_r = \\sqrt{p^2 + l^2 + t^2}$. Maka $d_r = \\sqrt{8^2 + 6^2 + 24^2} = \\sqrt{64 + 36 + 576} = \\sqrt{676} = 26$ cm."
+            },
+            {
+                q: "Sebuah balok memiliki ukuran panjang 12 cm, lebar 9 cm, dan tinggi 8 cm. Luas bidang diagonal yang dibentuk oleh diagonal bidang alas dan rusuk tegak balok tersebut adalah...",
+                options: ["72 cm²", "96 cm²", "108 cm²", "120 cm²", "135 cm²"],
+                correct: 3, // Index 3 is 120 cm²
+                explanation: "Diagonal bidang alas $d = \\sqrt{12^2 + 9^2} = 15$ cm. Bidang diagonal tersebut berbentuk persegi panjang dengan ukuran diagonal alas dikali tinggi balok: $15 \\times 8 = 120$ cm²."
+            },
+            {
+                q: "Pada balok ABCD.EFGH dengan panjang AB = 10 cm, BC = 8 cm, dan AE = 6 cm. Jarak antara garis AE dan bidang BCGF adalah...",
+                options: ["6 cm", "8 cm", "10 cm", "2√34 cm", "10√2 cm"],
+                correct: 2, // Index 2 is 10 cm
+                explanation: "Garis AE sejajar dengan bidang BCGF. Jarak AE ke BCGF diwakili oleh panjang garis AB (karena AB tegak lurus dengan AE dan bidang BCGF). Maka jaraknya adalah AB = 10 cm."
+            },
+            {
+                q: "Diketahui balok ABCD.EFGH dengan rusuk AB = 4 cm, BC = 3 cm, dan CG = 5 cm. Jika titik P merupakan titik tengah rusuk AB, maka jarak titik P ke titik G adalah...",
+                options: ["3√5 cm", "√29 cm", "√30 cm", "√38 cm", "6 cm"],
+                correct: 3, // Index 3 is √38 cm
+                explanation: "P adalah titik tengah AB, maka AP = PB = 2 cm. Proyeksikan P ke alas, gunakan segitiga PBC siku-siku di B: $PC = \\sqrt{PB^2 + BC^2} = \\sqrt{2^2 + 3^2} = \\sqrt{13}$ cm. Jarak P ke G pada segitiga PCG siku-siku di C: $PG = \\sqrt{PC^2 + CG^2} = \\sqrt{13 + 5^2} = \\sqrt{13 + 25} = \\sqrt{38}$ cm."
+            },
+            {
+                q: "Jika panjang diagonal ruang suatu balok adalah 5√2 cm dan balok tersebut memiliki panjang 5 cm serta tinggi 4 cm, berapakah lebar balok tersebut?",
+                options: ["3 cm", "4 cm", "5 cm", "√10 cm", "5√2 cm"],
+                correct: 0, // Index 0 is 3 cm
+                explanation: "$d_r^2 = p^2 + l^2 + t^2 \\Rightarrow (5\\sqrt{2})^2 = 5^2 + l^2 + 4^2 \\Rightarrow 50 = 25 + l^2 + 16 \\Rightarrow 50 = 41 + l^2 \\Rightarrow l^2 = 9 \\Rightarrow l = 3$ cm."
+            },
+            {
+                q: "Pada balok ABCD.EFGH dengan dimensi 6 cm x 4 cm x 3 cm, nilai sinus sudut antara diagonal ruang AG dengan bidang alas ABCD adalah...",
+                options: ["3/13", "3/6", "3/√61", "√52/√61", "4/√61"],
+                correct: 2, // Index 2 is 3/sqrt(61)
+                explanation: "Diagonal bidang AC = $\\sqrt{6^2 + 4^2} = \\sqrt{52}$ cm. Diagonal ruang AG = $\\sqrt{6^2 + 4^2 + 3^2} = \\sqrt{61}$ cm. Sudut $\\theta$ adalah sudut antara AG dan AC. $\\sin \\theta = CG / AG = 3 / \\sqrt{61}$."
+            },
+            {
+                q: "Kawat sepanjang 2,4 meter akan digunakan seluruhnya untuk membuat model kerangka balok dengan perbandingan panjang : lebar : tinggi = 5 : 4 : 3. Panjang balok tersebut adalah...",
+                options: ["15 cm", "20 cm", "25 cm", "30 cm", "40 cm"],
+                correct: 2, // Index 2 is 25 cm
+                explanation: "Panjang total kerangka balok $K = 4(p + l + t) = 240$ cm. Maka $p + l + t = 60$ cm. Berdasarkan perbandingan $5:4:3$, jumlah rasio = 12. Nilai satu rasio = $60 / 12 = 5$ cm. Panjang balok = $5 \\times 5 = 25$ cm."
+            },
+            {
+                q: "Jarak antara bidang ADHE and bidang BCGF pada balok ABCD.EFGH yang memiliki dimensi p = 10 cm, l = 6 cm, dan t = 8 cm adalah...",
+                options: ["10 cm", "8 cm", "6 cm", "5 cm", "4 cm"],
+                correct: 0, // Index 0 is 10 cm
+                explanation: "Kedua bidang tersebut saling sejajar. Jarak di antaranya adalah panjang rusuk yang tegak lurus menghubungkan kedua bidang tersebut, yaitu rusuk AB/CD/EF/GH = panjang balok = 10 cm."
+            },
+            {
+                q: "Diketahui balok ABCD.EFGH dengan panjang AB = 8 cm, BC = 6 cm, dan CG = 12 cm. Jarak titik B ke bidang diagonal ACGE adalah...",
+                options: ["4,0 cm", "4,8 cm", "5,0 cm", "5,2 cm", "6,0 cm"],
+                correct: 1, // Index 1 is 4,8 cm
+                explanation: "Proyeksi titik B ke bidang ACGE jatuh pada garis diagonal AC. Jarak titik B ke bidang ACGE sama dengan tinggi segitiga ABC dengan alas AC. Luas $\\triangle ABC = \\frac{1}{2} AB \\times BC = \\frac{1}{2} AC \\times t_B \\Rightarrow 8 \\times 6 = 10 \\times t_B \\Rightarrow t_B = 4,8$ cm."
+            },
+            {
+                q: "Sebuah bak air berbentuk balok berukuran panjang 1 meter, lebar 80 cm, dan tinggi 60 cm terisi air setengah bagian. Volume air di dalam bak tersebut adalah...",
+                options: ["120 Liter", "240 Liter", "360 Liter", "480 Liter", "600 Liter"],
+                correct: 1, // Index 1 is 240 Liter
+                explanation: "Volume penuh bak = $100 \\text{ cm} \\times 80 \\text{ cm} \\times 60 \\text{ cm} = 480.000 \\text{ cm}^3 = 480$ Liter. Karena terisi setengah bagian, maka volumenya adalah $480 / 2 = 240$ Liter."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let userAnswers = Array(10).fill(null);
+
+        function startQuiz() {
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+            currentQuestionIdx = 0;
+            userAnswers = Array(10).fill(null);
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const currentQ = quizQuestions[currentQuestionIdx];
+            
+            // Render text
+            document.getElementById('current-question-num').innerText = currentQuestionIdx + 1;
+            document.getElementById('question-text').innerHTML = currentQ.q;
+            
+            // Progress Bar
+            const progressPercent = ((currentQuestionIdx + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = progressPercent + "%";
+
+            // Render Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+            currentQ.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIdx] === idx;
+                
+                const optButton = document.createElement('button');
+                optButton.className = `w-full text-left p-3 rounded-xl border transition-all flex items-center gap-3 text-xs ${
+                    isSelected 
+                    ? 'bg-sky-500/10 border-sky-500 text-sky-300 font-semibold' 
+                    : 'bg-slate-900 border-slate-800 hover:bg-slate-800/80 text-slate-300'
+                }`;
+                optButton.onclick = () => selectOption(idx);
+
+                // Option badge (A, B, C, D, E)
+                const badge = document.createElement('span');
+                badge.className = `w-6 h-6 rounded-lg flex items-center justify-center font-bold text-[10px] ${
+                    isSelected ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+                }`;
+                badge.innerText = alphabet[idx];
+
+                const textSpan = document.createElement('span');
+                textSpan.innerText = opt;
+
+                optButton.appendChild(badge);
+                optButton.appendChild(textSpan);
+                optionsContainer.appendChild(optButton);
+            });
+
+            // Update Back button state
+            const prevBtn = document.getElementById('btn-prev-question');
+            prevBtn.disabled = currentQuestionIdx === 0;
+
+            // Change Next button text on last question
+            const nextBtn = document.getElementById('btn-next-question');
+            if (currentQuestionIdx === 9) {
+                nextBtn.innerText = "Selesai & Kumpul";
+                nextBtn.className = "px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow-lg shadow-emerald-500/25";
+            } else {
+                nextBtn.innerText = "Berikutnya";
+                nextBtn.className = "px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold";
+            }
+
+            // Trigger MathJax typeset to render LaTeX inside the new question
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIdx] = optionIndex;
+            showQuestion(); // re-render to apply active state
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx < 9) {
+                currentQuestionIdx++;
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount * 10;
+            const wrongCount = 10 - correctCount;
+
+            // Render result UI
+            document.getElementById('quiz-question-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('score-text').innerText = score;
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('wrong-count').innerText = wrongCount;
+
+            // Progress Radial Ring Math
+            const offset = 251.2 - (251.2 * score) / 100;
+            const scoreCircle = document.getElementById('score-circle');
+            scoreCircle.style.strokeDashoffset = offset;
+
+            // Set dynamic message
+            const msg = document.getElementById('result-message');
+            if (score >= 80) {
+                msg.innerText = "Luar biasa! Pemahaman geometri ruang Anda sangat matang.";
+                msg.className = "text-xs text-emerald-400 mt-1";
+            } else if (score >= 60) {
+                msg.innerText = "Cukup baik! Masih ada beberapa konsep yang perlu Anda matangkan kembali.";
+                msg.className = "text-xs text-indigo-300 mt-1";
+            } else {
+                msg.innerText = "Jangan menyerah! Pelajari lagi ulasan materi di panel sebelah kiri.";
+                msg.className = "text-xs text-rose-400 mt-1";
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-review-screen').classList.add('hidden');
+            startQuiz();
+        }
+
+        function showReview() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-review-screen').classList.remove('hidden');
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D', 'E'];
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border text-xs space-y-2.5 ${
+                    isCorrect ? 'bg-emerald-950/15 border-emerald-500/25' : 'bg-rose-950/15 border-rose-500/25'
+                }`;
+
+                // Header info
+                const header = document.createElement('div');
+                header.className = "flex justify-between items-center font-bold";
+                header.innerHTML = `
+                    <span class="text-white">Soal ${idx + 1}</span>
+                    <span class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'} flex items-center gap-1">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                        ${isCorrect ? 'Benar' : 'Salah'}
+                    </span>
+                `;
+
+                // Question text inside review
+                const qText = document.createElement('p');
+                qText.className = "text-slate-300 leading-relaxed font-medium";
+                qText.innerHTML = q.q;
+
+                // Answer breakdown
+                const answerStatus = document.createElement('div');
+                answerStatus.className = "bg-slate-900/50 p-2 rounded border border-slate-800 space-y-1 text-[11px]";
+                
+                const userChoiceText = userAns !== null ? `${alphabet[userAns]}. ${q.options[userAns]}` : "Tidak dijawab";
+                const correctChoiceText = `${alphabet[q.correct]}. ${q.options[q.correct]}`;
+
+                answerStatus.innerHTML = `
+                    <div class="text-slate-400">Pilihan Anda: <strong class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${userChoiceText}</strong></div>
+                    <div class="text-slate-400">Jawaban Benar: <strong class="text-emerald-400">${correctChoiceText}</strong></div>
+                `;
+
+                // Explanation
+                const expBox = document.createElement('div');
+                expBox.className = "bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-300 italic";
+                expBox.innerHTML = `<strong>Pembahasan:</strong><br>${q.explanation}`;
+
+                card.appendChild(header);
+                card.appendChild(qText);
+                card.appendChild(answerStatus);
+                card.appendChild(expBox);
+
+                reviewList.appendChild(card);
+            });
+
+            // Re-render LaTeX in the review list
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function backToResult() {
+            document.getElementById('quiz-review-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
